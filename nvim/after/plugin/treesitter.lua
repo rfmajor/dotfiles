@@ -35,3 +35,12 @@ require("nvim-treesitter").install({
 	"vue",
 	"xml",
 })
+
+vim.treesitter.language.register("html", "handlebars")
+vim.treesitter.language.register("html", "hbs")
+
+vim.filetype.add({
+	extension = {
+		hbs = "handlebars",
+	},
+})

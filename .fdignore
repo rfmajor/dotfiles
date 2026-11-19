@@ -7,3 +7,5 @@ __pycache__
 .venv
 main.dSYM
 build/.cache/
+**/node_modules/**
+**/mongo_data/**

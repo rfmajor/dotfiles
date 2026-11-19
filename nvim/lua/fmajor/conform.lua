@@ -10,6 +10,8 @@ conform.setup({
 		json = { "prettier" },
 		yaml = { "prettier" },
 		html = { "prettier" },
+		handlebars = { "prettier" },
+		hbs = { "prettier" },
 		css = { "prettier" },
 		markdown = { "prettier" },
 		bash = { "shellcheck" },
