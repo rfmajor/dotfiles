@@ -2,9 +2,11 @@
 
 config-version = 2
 
+# to get id: aerospace list-apps
 on-window-detected = [
   { check-further-callbacks = true, run = 'layout h_accordion' },
   { if = 'test %{app-bundle-id} = com.googlecode.iterm2', run = ['layout h_accordion', 'move-node-to-workspace 1'] },
+  { if = 'test %{app-bundle-id} = com.mitchellh.ghostty', run = ['layout h_accordion', 'move-node-to-workspace 1'] },
   { if = 'test %{app-bundle-id} = com.google.Chrome', run = ['layout h_accordion', 'move-node-to-workspace 2'] },
   { if = 'test %{app-bundle-id} = com.jetbrains.intellij.ce', run = ['layout h_accordion', 'move-node-to-workspace 3'] },
   { if = 'test %{app-bundle-id} = com.microsoft.teams2', run = ['layout h_accordion', 'move-node-to-workspace 4'] },
@@ -52,12 +54,10 @@ exec-on-workspace-change = ['/bin/bash', '-c',
 
     # See: https://nikitabobko.github.io/AeroSpace/goodies#open-a-new-window-with-applescript
     cmd-alt-enter = '''exec-and-forget osascript -e '
-    tell application "iTerm2"
-        create window with default profile
-            activate
-            end tell'
-    '''
-
+    tell application "Ghostty"
+        new window
+    end tell'
+'''
     # i3 wraps focus by default
     cmd-alt-h =         'focus --boundaries-action wrap-around-the-workspace left'
     cmd-alt-j =         'focus --boundaries-action wrap-around-the-workspace down'

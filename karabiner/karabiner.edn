@@ -1,5 +1,12 @@
 {
 
+ :profiles {:Default {:default true
+                      :sim 50                    ; simultaneous key press threshold (ms)
+                      :delay 500                 ; to_delayed_action delay (ms)
+                      :alone 1000                ; "alone" timeout (ms)
+                      :held 500                  ; "held" threshold (ms)
+                      :simlayer-threshold 120}}  ; shorter simlayer window -> fixes reversed digits
+
  :devices {
            :sculpt-keyboard [{:product_id 1957 :vendor_id 1118}]
            }
@@ -223,43 +230,43 @@
 
         {:des "v-mode for number pad"
          :rules [:v-mode
-                 [:u :7]
-                 [:i :8]
-                 [:o :9]
-                 [:j :4]
-                 [:k :5]
-                 [:l :6]
-                 [:m :1]
-                 [:comma :2]
-                 [:period :3]
-                 [:p :!Sequal_sign]
-                 [:semicolon :hyphen]
-                 [:slash :return_or_enter]
-                 [:y :delete_or_backspace]
-                 [:h :period]
-                 [:n :0]
+                 [:##u :7]
+                 [:##i :8]
+                 [:##o :9]
+                 [:##j :4]
+                 [:##k :5]
+                 [:##l :6]
+                 [:##m :1]
+                 [:##comma :2]
+                 [:##period :3]
+                 [:##p :!Sequal_sign]
+                 [:##semicolon :hyphen]
+                 [:##slash :return_or_enter]
+                 [:##y :delete_or_backspace]
+                 [:##h :period]
+                 [:##n :0]
                 ]
         }
 
         {:des "r-mode for number row symbols"
          :rules [:r-mode
-                 [:u :!S7]
-                 [:i :!S8]
-                 [:o :!Sgrave_accent_and_tilde]
-                 [:j :!S4]
-                 [:k :!S5]
-                 [:l :!S6]
-                 [:m :!S1]
-                 [:comma :!S2]
-                 [:period :!S3]
-                 [:y :hyphen]
-                 [:h :!Shyphen]
+                 [:##u :!S7]
+                 [:##i :!S8]
+                 [:##o :!Sgrave_accent_and_tilde]
+                 [:##j :!S4]
+                 [:##k :!S5]
+                 [:##l :!S6]
+                 [:##m :!S1]
+                 [:##comma :!S2]
+                 [:##period :!S3]
+                 [:##y :hyphen]
+                 [:##h :!Shyphen]
                  ; [:p :!Sequal_sign]
                  ; [:semicolon :hyphen]
                  ; [:slash :return_or_enter]
                  ; [:y :delete_or_backspace]
                  ; [:h :period]
-                 [:n :grave_accent_and_tilde]
+                 [:##n :grave_accent_and_tilde]
                 ]
         }
 

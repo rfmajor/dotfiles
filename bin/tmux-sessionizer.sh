@@ -23,7 +23,7 @@ hydrate() {
 if [ $# -eq 1 ]; then
     selected=$1
 else
-    selected_name=$(fd . --base-directory ~/ -u -d 1 -td -tl --format "{/}" | fzf --tmux=70%)
+    selected_name=$(fd . --base-directory ~/ -u -d 1 -td -tl --format "{/}" | fzf --color -1 --popup center,60%,border-native)
     selected="$HOME/$selected_name"
     selected_name=$(echo "$selected_name" | tr . _)
 fi
@@ -36,7 +36,7 @@ tmux_running=$(pgrep tmux)
 
 if [ -z "$TMUX" ] && [ -z "$tmux_running" ]; then
     tmux new-session -s "$selected_name" -c "$selected"
-#    hydrate $selected_name $selected
+    #    hydrate $selected_name $selected
     exit 0
 fi
 
